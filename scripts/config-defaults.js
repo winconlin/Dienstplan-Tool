@@ -21,7 +21,7 @@ export const defaultConfig = {
         {
             id: "VISITE",
             label: "Visite (WE/FT)",
-            required: false,
+            required: true,
             showInStats: false,
             activeOnWeekendHolidayOnly: true,
             lohnart: "VIS",
@@ -50,8 +50,13 @@ export const defaultConfig = {
         VISITE: {
             all: { startH: 9, startM: 0, endH: 14, endM: 0, nextDay: false }
         },
+        // OA (Hintergrund) is a 24h background duty with the same clock windows
+        // as AA, so Atoss hours split across midnight identically.
         OA: {
-            all: { startH: 0, startM: 0, endH: 0, endM: 0, nextDay: false }
+            weekday:       { startH: 15, startM: 0,  endH: 8,  endM: 0,  nextDay: true },
+            friday:        { startH: 15, startM: 0,  endH: 9,  endM: 0,  nextDay: true },
+            saturday:      { startH: 9,  startM: 0,  endH: 8,  endM: 30, nextDay: true },
+            sundayHoliday: { startH: 8,  startM: 30, endH: 8,  endM: 0,  nextDay: true }
         }
     },
 

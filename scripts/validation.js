@@ -202,7 +202,7 @@ export function getValidationIssues(monthValue, source = {}) {
                     severity: "error",
                     area: "Planung",
                     reference: formatDateKey(dateKey),
-                    message: `${prevName} leistet an zwei aufeinanderfolgenden Tagen (${formatDateKey(prevDateKey)} und ${formatDateKey(dateKey)}) Dienst – Ruhezeit nicht eingehalten. Export blockiert.`,
+                    message: `${prevName} leistet an zwei aufeinanderfolgenden Tagen (${prevDateKey} und ${dateKey}) Dienst – Ruhezeit nicht eingehalten. Export blockiert.`,
                     blocks: ["ics", "atoss"]
                 });
             }
