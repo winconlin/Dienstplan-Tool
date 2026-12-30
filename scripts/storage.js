@@ -56,6 +56,8 @@ export function getStorageErrorMessage(error) {
 // Simple IndexedDB wrapper
 function openDB() {
     return new Promise((resolve, reject) => {
+        // Interner IndexedDB-Name bleibt bewusst unveraendert, damit bestehende
+        // Nutzerdaten nach der Umbenennung des Produkts erhalten bleiben.
         const request = indexedDB.open('MediPlanDB', 1);
         request.onupgradeneeded = (e) => {
             const db = e.target.result;
@@ -123,11 +125,14 @@ function persistToSyncStorage(storage, entries) {
 // transaction has committed, so callers can rely on durable persistence before
 // giving positive feedback or running follow-up actions. Never throws.
 export async function persistAppStateToStorageAsync(payload = buildAppStatePayload(), snapshots = appState.undoSnapshots) {
+    // Proactively trim snapshot history if it's already large so we stay well
+    // under the IndexedDB quota before even attempting the write.
     let snapshotsToSave = pruneSnapshotsToFit(snapshots);
 
     const entries = buildStorageEntries(payload, snapshotsToSave);
     try {
         await idbSetMany(entries);
+        // Sync pruned list back so in-memory state stays consistent.
         if (snapshotsToSave.length < snapshots.length) {
             appState.undoSnapshots = snapshotsToSave;
         }
@@ -135,6 +140,7 @@ export async function persistAppStateToStorageAsync(payload = buildAppStatePaylo
     } catch (error) {
         const isQuota = error && (error.name === "QuotaExceededError" || error.name === "NS_ERROR_DOM_QUOTA_REACHED" || error.code === 22 || error.code === 1014 || /quota/i.test(String(error.message)));
         if (isQuota && snapshotsToSave.length > 0) {
+            // Retry once without any snapshots to salvage the core plan data.
             try {
                 await idbSetMany(buildStorageEntries(payload, []));
                 appState.undoSnapshots = [];
@@ -338,8 +344,8 @@ export function renderSnapshotInfo() {
     const latestSnapshot = appState.undoSnapshots[0] || null;
     if (infoEl) {
         infoEl.textContent = latestSnapshot
-            ? `${latestSnapshot.label} | ${formatSnapshotTimestamp(latestSnapshot.createdAt)} | ${appState.undoSnapshots.length} gespeichert`
-            : "Kein Snapshot verfuegbar.";
+            ? `${latestSnapshot.label}, ${formatSnapshotTimestamp(latestSnapshot.createdAt)}. ${appState.undoSnapshots.length} gespeichert.`
+            : "Kein Snapshot verfügbar.";
     }
 
     if (buttonEl) buttonEl.disabled = !latestSnapshot;
@@ -367,7 +373,7 @@ export async function restoreLatestSnapshot(options = {}) {
     const latestSnapshot = appState.undoSnapshots[0];
 
     if (!latestSnapshot) {
-        if (!skipAlert) alert("Kein Snapshot zum Wiederherstellen verfuegbar.");
+        if (!skipAlert) alert("Kein Snapshot zum Wiederherstellen verfügbar.");
         return false;
     }
 

@@ -46,7 +46,7 @@ export function renderConfigEditor() {
     container.innerHTML = `
         <div class="mb-6">
             <div class="flex justify-between items-center mb-2">
-                <h3 class="font-bold text-sm uppercase text-slate-600">Rollen</h3>
+                <h3 class="font-bold text-sm text-slate-600">Rollen</h3>
                 <button data-action="addConfigRole" class="text-xs bg-blue-600 text-white px-3 py-1 rounded font-bold hover:bg-blue-700 transition">+ Rolle hinzufügen</button>
             </div>
             <div class="overflow-x-auto">
@@ -68,7 +68,7 @@ export function renderConfigEditor() {
 
         <div class="mb-6">
             <div class="flex justify-between items-center mb-2">
-                <h3 class="font-bold text-sm uppercase text-slate-600">Konflikt-Matrix</h3>
+                <h3 class="font-bold text-sm text-slate-600">Konflikt-Matrix</h3>
                 <button data-action="addConfigConflict" class="text-xs bg-blue-600 text-white px-3 py-1 rounded font-bold hover:bg-blue-700 transition">+ Konflikt hinzufügen</button>
             </div>
             <div class="overflow-x-auto">

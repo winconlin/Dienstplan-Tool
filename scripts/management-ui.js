@@ -122,9 +122,7 @@ export function renderStaff() {
     const duplicateIds = new Set(getDuplicateAtossAssignments().map((entry) => entry.id));
 
     staffList.innerHTML = appState.staff.map((person, index) => {
-        const details = [person.role, `${getWorkPercent(person)}%`];
         const normalizedId = normalizeAtossId(person.id);
-        if (normalizedId) details.unshift(normalizedId);
 
         const duplicateBadge = duplicateIds.has(normalizedId)
             ? ' <span class="text-red-600 font-bold">Atoss-ID doppelt</span>'
@@ -133,9 +131,13 @@ export function renderStaff() {
         // Escape name to prevent XSS
         const escapeHtml = (text) => document.createElement('div').appendChild(document.createTextNode(text)).parentNode.innerHTML;
         const safeName = escapeHtml(person.name);
+        const metaParts = [];
+        if (normalizedId) metaParts.push(`<span class="font-mono">${escapeHtml(normalizedId)}</span>`);
+        metaParts.push(`<span>${escapeHtml(person.role)}</span>`);
+        metaParts.push(`<span>${getWorkPercent(person)}%</span>`);
+        const detailSpans = metaParts.join("");
 
-        const detailSpans = details.map((d) => `<span class="ml-2 text-slate-500">${d}</span>`).join("");
-        return `<div class="bg-slate-50 p-1 border rounded flex justify-between text-[10px] items-center mb-1 hover:bg-slate-100 cursor-pointer transition" data-action="loadPerson" data-index="${index}"><span><span class="font-bold">${safeName}</span>${detailSpans}${duplicateBadge}</span><button data-action="removePerson" data-index="${index}" class="text-slate-400 font-bold px-2 rounded hover:text-red-600 hover:bg-red-50 transition" title="Entfernen" aria-label="Entfernen">×</button></div>`;
+        return `<div class="bg-slate-50 p-1 border rounded flex justify-between text-[10px] items-center mb-1 hover:bg-slate-100 cursor-pointer transition" data-action="loadPerson" data-index="${index}"><span class="flex items-center gap-2"><span class="font-bold">${safeName}</span><span class="inline-flex gap-2 text-slate-500">${detailSpans}</span>${duplicateBadge}</span><button data-action="removePerson" data-index="${index}" class="text-slate-400 font-bold px-2 rounded hover:text-red-600 hover:bg-red-50 transition" title="Entfernen" aria-label="${safeName} entfernen">×</button></div>`;
     }).join("");
 }
 
@@ -195,12 +197,13 @@ export function renderStationLayoutEditor() {
         <div class="flex justify-between items-center bg-white p-2 mb-1 border rounded shadow-sm hover:shadow transition">
             <div class="flex-1 cursor-pointer" data-action="loadStationNode" data-index="${index}">
                 <span class="font-bold text-xs text-slate-800">${escapeHtml(node.name)}</span>
-                <span class="text-[10px] text-slate-500 ml-2">(${escapeHtml(node.category)}) [${escapeHtml(node.id)}]</span>
+                <span class="text-[10px] text-slate-500 ml-2">${escapeHtml(node.category)}</span>
+                <span class="text-[10px] text-slate-400 font-mono ml-1">${escapeHtml(node.id)}</span>
             </div>
             <div class="flex gap-1">
                 <button data-action="moveStationNodeUp" data-index="${index}" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 rounded text-xs" ${index === 0 ? "disabled" : ""}>↑</button>
                 <button data-action="moveStationNodeDown" data-index="${index}" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 rounded text-xs" ${index === stationLayout.length - 1 ? "disabled" : ""}>↓</button>
-                <button data-action="deleteStationNode" data-index="${index}" class="px-2 py-1 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-600 rounded text-xs transition" title="Löschen" aria-label="Löschen">×</button>
+                <button data-action="deleteStationNode" data-index="${index}" class="px-2 py-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded text-xs transition" title="Löschen" aria-label="${escapeHtml(node.name)} löschen">×</button>
             </div>
         </div>`;
     });
