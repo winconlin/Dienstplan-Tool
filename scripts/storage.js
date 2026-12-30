@@ -321,7 +321,7 @@ export function renderSnapshotInfo() {
     const latestSnapshot = appState.undoSnapshots[0] || null;
     if (infoEl) {
         infoEl.textContent = latestSnapshot
-            ? `${latestSnapshot.label} | ${formatSnapshotTimestamp(latestSnapshot.createdAt)} | ${appState.undoSnapshots.length} gespeichert`
+            ? `${latestSnapshot.label}, ${formatSnapshotTimestamp(latestSnapshot.createdAt)}. ${appState.undoSnapshots.length} gespeichert.`
             : "Kein Snapshot verfuegbar.";
     }
 

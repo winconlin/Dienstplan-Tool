@@ -83,7 +83,7 @@
 /* ============================================================
    Dark Mode – durchgaengig lesbarer Kontrast in allen Tabellen
    ------------------------------------------------------------
-   Der 🌙-Schalter setzt die Klasse `dark` auf <html>. Ohne diese
+   Der Dunkelmodus-Schalter setzt die Klasse `dark` auf <html>. Ohne diese
    Regeln blieben die Inhaltskarten hell (bg-white/bg-slate-*),
    waehrend der Text durch `dark:text-slate-200` am <body> hell
    wurde -> heller Text auf hellem Grund = unlesbar. Diese Sektion
@@ -235,18 +235,6 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: #475569;
-}
-
-.validation-row-error td:first-child {
-    border-left: 4px solid #dc2626;
-}
-
-.validation-row-warning td:first-child {
-    border-left: 4px solid #d97706;
-}
-
-.validation-row-info td:first-child {
-    border-left: 4px solid #2563eb;
 }
 
 .validation-badge {

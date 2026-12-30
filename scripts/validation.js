@@ -365,7 +365,7 @@ export function renderValidation() {
     const rows = issues.map((issue) => {
         const exportInfo = issue.blocks?.length ? `Blockiert: ${issue.blocks.join(", ").toUpperCase()}` : "Nur Hinweis";
         return `
-            <tr class="validation-row-${issue.severity}">
+            <tr>
                 <td><span class="${badgeClass[issue.severity]}">${issue.severity === "error" ? "Fehler" : issue.severity === "warning" ? "Warnung" : "Hinweis"}</span></td>
                 <td>${issue.area}</td>
                 <td>${issue.reference}</td>

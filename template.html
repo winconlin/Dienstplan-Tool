@@ -10,9 +10,9 @@
 <body class="bg-slate-100 text-slate-800 font-sans h-screen flex flex-col transition-colors duration-200 dark:bg-slate-800 dark:text-slate-200">
 
     <header class="bg-slate-900 text-white shadow-md p-4 flex justify-between items-center no-print">
-        <h1 class="text-2xl font-black italic tracking-wider text-blue-400 flex items-center gap-2">
+        <h1 class="text-2xl font-black tracking-wider text-blue-400 flex items-center gap-2">
             Dienst<span class="text-white">plantool</span> <span class="text-sm font-normal text-slate-400">Klinik</span>
-            <button id="darkModeToggle" class="ml-4 text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded transition">🌙</button>
+            <button id="darkModeToggle" aria-label="Dunkelmodus umschalten" title="Dunkelmodus umschalten" class="ml-4 bg-slate-700 hover:bg-slate-600 p-1.5 rounded transition flex items-center justify-center"></button>
         </h1>
         <nav class="flex gap-4 text-sm font-bold flex-wrap justify-end">
             <button data-action="showSection" data-section="plan" class="hover:text-blue-300 border-b-2 border-transparent transition text-blue-300 border-blue-300">Planung</button>
@@ -29,17 +29,16 @@
             <input type="month" id="monthPicker" class="border p-2 rounded font-bold shadow-inner" data-action="renderAll">
             <div class="flex-1 flex gap-2 justify-end">
                 <button data-action="printWindow" class="bg-slate-800 text-white px-4 py-2 rounded font-bold shadow hover:bg-slate-700 transition">Drucken</button>
-                        <button data-action="runAutoStationPlaner" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded font-bold shadow-lg hover:scale-105 transition">Autoplaner</button>
             </div>
         </div>
 
         <section id="section-plan" class="section-content">
             <div class="bg-white p-6 rounded shadow border">
                 <div class="flex justify-between items-end mb-4 pb-2 border-b">
-                    <h2 class="text-3xl font-black text-slate-800 uppercase tracking-tight" id="displayMonth">Monat</h2>
+                    <h2 class="text-3xl font-black text-slate-800 tracking-tight" id="displayMonth">Monat</h2>
                     <div class="flex gap-2 no-print">
-                        <button data-action="clearMonth" class="bg-red-500 text-white px-4 py-2 rounded font-bold shadow hover:bg-red-600 transition">Monat leeren</button>
-                        <button data-action="runAutoPlaner" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded font-bold shadow-lg hover:scale-105 transition">Autoplaner</button>
+                        <button data-action="clearMonth" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded font-bold hover:bg-slate-50 transition">Monat leeren</button>
+                        <button data-action="runAutoPlaner" class="bg-blue-600 text-white px-4 py-2 rounded font-bold shadow hover:bg-blue-700 transition">Dienstplan füllen</button>
                     </div>
                 </div>
                 <h2 id="printHeaderTitle" class="hidden print:block text-2xl font-bold mb-4">Dienstplan</h2>
@@ -61,11 +60,11 @@
         <section id="section-stations" class="section-content hidden">
             <div class="bg-white p-6 rounded shadow border">
                 <div class="flex justify-between items-center mb-6 border-b pb-4">
-                    <h2 class="text-2xl font-black text-slate-800 uppercase tracking-tight">Stationsbesetzung MED I</h2>
+                    <h2 class="text-2xl font-black text-slate-800 tracking-tight">Stationsbesetzung MED I</h2>
                     <div class="flex gap-2 no-print">
-                        <button data-action="clearStationPlan" class="bg-red-500 text-white px-4 py-2 rounded font-bold shadow hover:bg-red-600 transition">Stationen leeren</button>
+                        <button data-action="clearStationPlan" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded font-bold hover:bg-slate-50 transition">Stationen leeren</button>
                         <button data-action="printStations" class="bg-slate-800 text-white px-4 py-2 rounded font-bold shadow hover:bg-slate-700 transition">Drucken</button>
-                        <button data-action="runAutoStationPlaner" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded font-bold shadow-lg hover:scale-105 transition">Autoplaner</button>
+                        <button data-action="runAutoStationPlaner" class="bg-blue-600 text-white px-4 py-2 rounded font-bold shadow hover:bg-blue-700 transition">Stationen besetzen</button>
                     </div>
                 </div>
                 <h2 id="printHeaderStationTitle" class="hidden print:block text-2xl font-bold mb-4">Stationsbesetzung</h2>
@@ -87,11 +86,11 @@
         <section id="section-stats" class="section-content hidden no-print">
             <div class="grid grid-cols-2 gap-4">
                 <div class="bg-white p-4 rounded shadow border">
-                    <h3 class="font-bold border-b mb-2 text-blue-700 uppercase">Assistenten (AA)</h3>
+                    <h3 class="font-bold border-b mb-2 text-blue-700">Assistenten (AA)</h3>
                     <div id="statsTableAA"></div>
                 </div>
                 <div class="bg-white p-4 rounded shadow border">
-                    <h3 class="font-bold border-b mb-2 text-purple-700 uppercase">Oberaerzte (OA)</h3>
+                    <h3 class="font-bold border-b mb-2 text-purple-700">Oberaerzte (OA)</h3>
                     <div id="statsTableOA"></div>
                 </div>
             </div>
@@ -101,7 +100,7 @@
             <div class="bg-white p-6 rounded shadow border space-y-6">
                 <div class="flex justify-between items-center border-b pb-4">
                     <div>
-                        <h2 class="text-2xl font-black text-slate-800 uppercase tracking-tight">Validierung</h2>
+                        <h2 class="text-2xl font-black text-slate-800 tracking-tight">Validierung</h2>
                         <p class="text-sm text-slate-500">Prueft unbesetzte Dienste, Doppelbelegungen und exportrelevante Datenluecken.</p>
                     </div>
                     <button data-action="renderValidation" class="bg-slate-800 text-white px-4 py-2 rounded font-bold shadow hover:bg-slate-700 transition">Neu pruefen</button>
@@ -115,7 +114,7 @@
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
                 <div class="bg-white p-6 rounded shadow border">
                     <div class="flex justify-between items-center border-b mb-4 pb-2">
-                        <h3 class="font-bold text-slate-800 uppercase">Mitarbeiter & Matrix</h3>
+                        <h3 class="font-bold text-slate-800">Mitarbeiter & Matrix</h3>
                     </div>
                     <div class="grid grid-cols-4 gap-2 mb-2">
                         <input type="text" id="pName" placeholder="Name" class="border p-2 rounded text-sm">
@@ -137,13 +136,13 @@
                     <div id="staffList" class="mt-4 space-y-1 max-h-40 overflow-y-auto"></div>
                 </div>
                 <div class="bg-white p-6 rounded shadow border text-center">
-                    <h3 class="font-bold border-b mb-4 pb-2 text-red-600 uppercase italic">Konfiguration & Backup</h3>
+                    <h3 class="font-bold border-b mb-4 pb-2 text-slate-800">Konfiguration & Backup</h3>
                     <label class="flex items-center gap-2 font-bold text-xs cursor-pointer mb-6 bg-red-50 p-3 rounded border border-red-100">
                         <input type="checkbox" id="holidaySeasonMode" data-action="saveHolidaySeasonMode" class="w-5 h-5">
                         <span>Weihnachts-Sonderregelung<br><small class="text-gray-500">(Sa vor 24.12. bis So nach 06.01.)</small></span>
                     </label>
                     <div class="mb-6 rounded border bg-slate-50 p-3 text-left">
-                        <h4 class="mb-3 text-xs font-bold uppercase tracking-wide text-slate-600">Atoss-Stunden</h4>
+                        <h4 class="mb-3 text-xs font-bold tracking-wide text-slate-600">Atoss-Stunden</h4>
                         <div class="grid grid-cols-[1.2fr_1fr_1fr] gap-2 text-[11px] items-center">
                             <div class="font-bold text-slate-500">Rolle</div>
                             <div class="font-bold text-slate-500">Werktag</div>
@@ -162,7 +161,7 @@
                     <div class="mb-6 rounded border bg-amber-50 p-3 text-left">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <h4 class="mb-1 text-xs font-bold uppercase tracking-wide text-amber-800">Undo / Snapshot</h4>
+                                <h4 class="mb-1 text-xs font-bold tracking-wide text-amber-800">Undo / Snapshot</h4>
                                 <p id="undoSnapshotInfo" class="text-[11px] text-amber-900">Kein Snapshot verfuegbar.</p>
                             </div>
                             <button id="undoSnapshotButton" data-action="restoreLatestSnapshot" class="rounded bg-amber-600 px-3 py-2 text-xs font-bold text-white shadow hover:bg-amber-700 transition disabled:cursor-not-allowed disabled:bg-amber-300" disabled>Letzten Snapshot wiederherstellen</button>
@@ -179,22 +178,22 @@
 
                 <div class="bg-white p-6 rounded shadow border xl:col-span-2">
                     <div class="flex justify-between items-center border-b mb-4 pb-2">
-                        <h3 class="font-bold text-slate-800 uppercase">Stations-Layout Editor</h3>
+                        <h3 class="font-bold text-slate-800">Stations-Layout Editor</h3>
                         <button data-action="resetStationLayout" class="bg-slate-200 text-slate-700 px-3 py-1 rounded text-xs font-bold hover:bg-slate-300 transition">Auf Standard zurücksetzen</button>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-4">
                         <div class="flex-1">
                             <div class="grid grid-cols-3 gap-2 mb-2 items-end">
                                 <div>
-                                    <label class="text-[10px] font-bold text-slate-500 uppercase">ID (intern)</label>
+                                    <label class="text-[10px] font-bold text-slate-500">ID (intern)</label>
                                     <input type="text" id="sId" placeholder="z.B. s71_1" class="border p-2 rounded text-sm w-full">
                                 </div>
                                 <div>
-                                    <label class="text-[10px] font-bold text-slate-500 uppercase">Anzeigename</label>
+                                    <label class="text-[10px] font-bold text-slate-500">Anzeigename</label>
                                     <input type="text" id="sName" placeholder="Zimmer 1-4" class="border p-2 rounded text-sm w-full">
                                 </div>
                                 <div>
-                                    <label class="text-[10px] font-bold text-slate-500 uppercase">Kategorie / Gruppe</label>
+                                    <label class="text-[10px] font-bold text-slate-500">Gruppe</label>
                                     <input type="text" id="sCategory" placeholder="Station 7 - 1" class="border p-2 rounded text-sm w-full">
                                 </div>
                             </div>
@@ -211,8 +210,8 @@
         <section id="section-wishes" class="section-content hidden no-print">
             <div class="bg-white p-6 rounded shadow border">
                 <div class="flex justify-between items-center border-b mb-4 pb-4">
-                    <h2 class="text-2xl font-black text-slate-800 uppercase tracking-tight">Wünsche & Sperren</h2>
-                    <button data-action="clearWishes" class="bg-red-500 text-white px-4 py-2 rounded font-bold shadow hover:bg-red-600 transition">Wünsche leeren (Monat)</button>
+                    <h2 class="text-2xl font-black text-slate-800 tracking-tight">Wünsche & Sperren</h2>
+                    <button data-action="clearWishes" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded font-bold hover:bg-slate-50 transition">Wünsche leeren (Monat)</button>
                 </div>
                 <div class="overflow-x-auto" id="wishTableContainer"></div>
             </div>
@@ -225,8 +224,7 @@
     <!-- Fullscreen Loading Spinner -->
     <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[100] hidden flex-col items-center justify-center text-white no-print">
         <div class="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <h2 class="text-xl font-bold tracking-wider">Wird berechnet...</h2>
-        <p class="text-sm text-slate-300 mt-2">Dies kann einen Moment dauern.</p>
+        <h2 class="text-xl font-bold">Wird berechnet</h2>
     </div>
 
     <script src="app.js"></script>
