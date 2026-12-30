@@ -23,7 +23,7 @@ export function renderConfigEditor() {
             <td class="p-2 text-center"><input type="checkbox" data-cfg-role="${i}" data-field="activeOnWeekendHolidayOnly" ${role.activeOnWeekendHolidayOnly ? "checked" : ""}></td>
             <td class="p-2"><input class="border rounded p-1 w-full text-xs font-mono" data-cfg-role="${i}" data-field="lohnart" value="${escapeHtml(role.lohnart || "")}"></td>
             <td class="p-2"><input class="border rounded p-1 w-full text-xs" data-cfg-role="${i}" data-field="icsLabel" value="${escapeHtml(role.icsLabel || "")}"></td>
-            <td class="p-2 text-center"><button class="text-red-500 font-bold hover:bg-red-100 rounded px-2 py-1 text-xs" data-action="removeConfigRole" data-index="${i}">✕</button></td>
+            <td class="p-2 text-center"><button class="text-slate-400 font-bold hover:text-red-600 hover:bg-red-50 rounded px-2 py-1 text-xs transition" data-action="removeConfigRole" data-index="${i}" title="Rolle entfernen" aria-label="Rolle entfernen">×</button></td>
         </tr>`).join("");
 
     const conflictRoleOptions = (selected) => cfg.roles.map((r) =>
@@ -37,10 +37,10 @@ export function renderConfigEditor() {
     const conflictsHtml = cfg.conflicts.map((c, i) => `
         <tr class="border-b text-xs">
             <td class="p-2"><select class="border rounded p-1 text-xs" data-cfg-conflict="${i}" data-field="roleA">${conflictRoleOptions(c.roleA)}</select></td>
-            <td class="p-2 text-center text-slate-400">→ blockiert</td>
+            <td class="p-2 text-center text-slate-400">blockiert</td>
             <td class="p-2"><select class="border rounded p-1 text-xs" data-cfg-conflict="${i}" data-field="blocksRoleB">${conflictRoleOptions(c.blocksRoleB)}</select></td>
             <td class="p-2"><select class="border rounded p-1 text-xs" data-cfg-conflict="${i}" data-field="scope">${scopeOptions(c.scope)}</select></td>
-            <td class="p-2 text-center"><button class="text-red-500 font-bold hover:bg-red-100 rounded px-2 py-1 text-xs" data-action="removeConfigConflict" data-index="${i}">✕</button></td>
+            <td class="p-2 text-center"><button class="text-slate-400 font-bold hover:text-red-600 hover:bg-red-50 rounded px-2 py-1 text-xs transition" data-action="removeConfigConflict" data-index="${i}" title="Konflikt entfernen" aria-label="Konflikt entfernen">×</button></td>
         </tr>`).join("");
 
     container.innerHTML = `

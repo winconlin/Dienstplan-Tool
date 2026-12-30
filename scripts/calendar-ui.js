@@ -132,7 +132,7 @@ export function renderStats() {
             body = `${table}</tbody></table>`;
         }
 
-        return `<div class="bg-white p-4 rounded shadow border"><h3 class="font-bold border-b mb-2 text-blue-700 uppercase">${cfg.label}</h3>${body}</div>`;
+        return `<div class="bg-white p-4 rounded shadow border"><h3 class="font-bold border-b mb-2 text-slate-800 uppercase">${cfg.label}</h3>${body}</div>`;
     }).join("");
 
     statsContainer.innerHTML = panels || '<p class="text-sm text-slate-500">Keine Rollen mit Statistik konfiguriert.</p>';

@@ -12,7 +12,7 @@
     <header class="bg-slate-900 text-white shadow-md p-4 flex justify-between items-center no-print">
         <h1 class="text-2xl font-black italic tracking-wider text-blue-400 flex items-center gap-2">
             Medi<span class="text-white">Plan</span> <span class="text-sm font-normal text-slate-400">Klinik</span>
-            <button id="darkModeToggle" class="ml-4 text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded transition">🌙</button>
+            <button id="darkModeToggle" class="ml-4 text-xs font-normal bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded transition">Dunkel</button>
         </h1>
         <nav class="flex gap-4 text-sm font-bold flex-wrap justify-end">
             <button data-action="showSection" data-section="plan" class="hover:text-blue-300 border-b-2 border-transparent transition text-blue-300 border-blue-300">Planung</button>
@@ -30,7 +30,7 @@
             <input type="month" id="monthPicker" class="border p-2 rounded font-bold shadow-inner" data-action="renderAll">
             <div class="flex-1 flex gap-2 justify-end">
                 <button data-action="printWindow" class="bg-slate-800 text-white px-4 py-2 rounded font-bold shadow hover:bg-slate-700 transition">Drucken</button>
-                        <button data-action="runAutoStationPlaner" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded font-bold shadow-lg hover:scale-105 transition">Autoplaner</button>
+                        <button data-action="runAutoStationPlaner" class="bg-blue-600 text-white px-4 py-2 rounded font-bold shadow hover:bg-blue-700 transition">Autoplaner</button>
             </div>
         </div>
 
@@ -40,7 +40,7 @@
                     <h2 class="text-3xl font-black text-slate-800 uppercase tracking-tight" id="displayMonth">Monat</h2>
                     <div class="flex gap-2 no-print">
                         <button data-action="clearMonth" class="bg-red-500 text-white px-4 py-2 rounded font-bold shadow hover:bg-red-600 transition">Monat leeren</button>
-                        <button data-action="runAutoPlaner" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded font-bold shadow-lg hover:scale-105 transition">Autoplaner</button>
+                        <button data-action="runAutoPlaner" class="bg-blue-600 text-white px-4 py-2 rounded font-bold shadow hover:bg-blue-700 transition">Autoplaner</button>
                     </div>
                 </div>
                 <h2 id="printHeaderTitle" class="hidden print:block text-2xl font-bold mb-4">Dienstplan</h2>
@@ -66,7 +66,7 @@
                     <div class="flex gap-2 no-print">
                         <button data-action="clearStationPlan" class="bg-red-500 text-white px-4 py-2 rounded font-bold shadow hover:bg-red-600 transition">Stationen leeren</button>
                         <button data-action="printStations" class="bg-slate-800 text-white px-4 py-2 rounded font-bold shadow hover:bg-slate-700 transition">Drucken</button>
-                        <button data-action="runAutoStationPlaner" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded font-bold shadow-lg hover:scale-105 transition">Autoplaner</button>
+                        <button data-action="runAutoStationPlaner" class="bg-blue-600 text-white px-4 py-2 rounded font-bold shadow hover:bg-blue-700 transition">Autoplaner</button>
                     </div>
                 </div>
                 <h2 id="printHeaderStationTitle" class="hidden print:block text-2xl font-bold mb-4">Stationsbesetzung</h2>
@@ -129,10 +129,10 @@
                     <div id="staffList" class="mt-4 space-y-1 max-h-40 overflow-y-auto"></div>
                 </div>
                 <div class="bg-white p-6 rounded shadow border text-center">
-                    <h3 class="font-bold border-b mb-4 pb-2 text-red-600 uppercase italic">Konfiguration & Backup</h3>
-                    <label class="flex items-center gap-2 font-bold text-xs cursor-pointer mb-6 bg-red-50 p-3 rounded border border-red-100">
+                    <h3 class="font-bold border-b mb-4 pb-2 text-slate-800 uppercase">Konfiguration & Backup</h3>
+                    <label class="flex items-center gap-2 font-bold text-xs cursor-pointer mb-6 bg-slate-50 p-3 rounded border" title="Gilt von Samstag vor dem 24.12. bis Sonntag nach dem 06.01.">
                         <input type="checkbox" id="holidaySeasonMode" data-action="saveHolidaySeasonMode" class="w-5 h-5">
-                        <span>Weihnachts-Sonderregelung<br><small class="text-gray-500">(Sa vor 24.12. bis So nach 06.01.)</small></span>
+                        <span>Weihnachts-Sonderregelung</span>
                     </label>
                     <div class="mb-6 rounded border bg-slate-50 p-3 text-left">
                         <h4 class="mb-3 text-xs font-bold uppercase tracking-wide text-slate-600">Atoss-Stunden</h4>
@@ -230,7 +230,6 @@
     <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[100] hidden flex-col items-center justify-center text-white no-print">
         <div class="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
         <h2 class="text-xl font-bold tracking-wider">Wird berechnet...</h2>
-        <p class="text-sm text-slate-300 mt-2">Dies kann einen Moment dauern.</p>
     </div>
 
     <script src="app.js"></script>

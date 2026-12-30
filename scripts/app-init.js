@@ -176,16 +176,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (toggleBtn) {
         if (localStorage.getItem("theme") === "dark") {
             document.documentElement.classList.add("dark");
-            toggleBtn.textContent = "☀️";
+            toggleBtn.textContent = "Hell";
         }
         toggleBtn.addEventListener("click", () => {
             document.documentElement.classList.toggle("dark");
             if (document.documentElement.classList.contains("dark")) {
                 localStorage.setItem("theme", "dark");
-                toggleBtn.textContent = "☀️";
+                toggleBtn.textContent = "Hell";
             } else {
                 localStorage.setItem("theme", "light");
-                toggleBtn.textContent = "🌙";
+                toggleBtn.textContent = "Dunkel";
             }
         });
     }

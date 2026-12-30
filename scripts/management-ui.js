@@ -134,7 +134,8 @@ export function renderStaff() {
         const escapeHtml = (text) => document.createElement('div').appendChild(document.createTextNode(text)).parentNode.innerHTML;
         const safeName = escapeHtml(person.name);
 
-        return `<div class="bg-slate-50 p-1 border rounded flex justify-between text-[10px] items-center mb-1 hover:bg-slate-100 cursor-pointer transition" data-action="loadPerson" data-index="${index}"><span><span class="font-bold">${safeName}</span> <span class="text-slate-500">(${details.join(" | ")})</span>${duplicateBadge}</span><button data-action="removePerson" data-index="${index}" class="text-red-500 font-bold px-2 hover:bg-red-100 rounded">X</button></div>`;
+        const detailSpans = details.map((d) => `<span class="ml-2 text-slate-500">${d}</span>`).join("");
+        return `<div class="bg-slate-50 p-1 border rounded flex justify-between text-[10px] items-center mb-1 hover:bg-slate-100 cursor-pointer transition" data-action="loadPerson" data-index="${index}"><span><span class="font-bold">${safeName}</span>${detailSpans}${duplicateBadge}</span><button data-action="removePerson" data-index="${index}" class="text-slate-400 font-bold px-2 rounded hover:text-red-600 hover:bg-red-50 transition" title="Entfernen" aria-label="Entfernen">×</button></div>`;
     }).join("");
 }
 
@@ -199,7 +200,7 @@ export function renderStationLayoutEditor() {
             <div class="flex gap-1">
                 <button data-action="moveStationNodeUp" data-index="${index}" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 rounded text-xs" ${index === 0 ? "disabled" : ""}>↑</button>
                 <button data-action="moveStationNodeDown" data-index="${index}" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 rounded text-xs" ${index === stationLayout.length - 1 ? "disabled" : ""}>↓</button>
-                <button data-action="deleteStationNode" data-index="${index}" class="px-2 py-1 bg-red-100 hover:bg-red-200 text-red-600 rounded text-xs">X</button>
+                <button data-action="deleteStationNode" data-index="${index}" class="px-2 py-1 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-600 rounded text-xs transition" title="Löschen" aria-label="Löschen">×</button>
             </div>
         </div>`;
     });
