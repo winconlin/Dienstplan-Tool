@@ -1,4 +1,5 @@
-import { normalizeAtossHours, getDateFromKey, isWeekendOrHoliday, cloneStateValue, isPlainObject, defaultAtossHours } from './core.js';
+import { normalizeAtossHours, normalizeConfig, getConfigRoleIds, defaultAtossHours, getDateFromKey, isWeekendOrHoliday, cloneStateValue, isPlainObject } from './core.js';
+import { defaultConfig } from './config-defaults.js';
 import { appState } from './state.js';
 import { validateBackupPayload } from './validation.js';
 import { saveAndRenderAllDataViews } from './ui-common.js';
@@ -33,7 +34,8 @@ export function buildStorageEntries(payload = buildAppStatePayload(), snapshots 
         ["mp_station_layout", JSON.stringify(payload.stationLayout)],
         ["mp_holiday_mode", JSON.stringify(payload.holidaySeasonMode)],
         ["mp_atoss_hours", JSON.stringify(payload.atossHours)],
-        ["mp_undo_snapshots", JSON.stringify(snapshots)]
+        ["mp_undo_snapshots", JSON.stringify(snapshots)],
+        ["mp_config", JSON.stringify(payload.config)]
     ];
 }
 
@@ -227,6 +229,7 @@ export function saveHolidaySeasonMode() {
 export function syncConfigControls() {
     const holidayCheckbox = document.getElementById("holidaySeasonMode");
     if (holidayCheckbox) holidayCheckbox.checked = appState.holidaySeasonMode;
+    renderAtossHoursUI();
     syncAtossHoursInputs();
     renderStorageStatus();
 }
@@ -239,8 +242,24 @@ export function getAtossHoursForDate(dateKey, role, holidayMode = appState.holid
         : roleSettings.weekday;
 }
 
+export function renderAtossHoursUI() {
+    const container = document.getElementById("atossHoursContainer");
+    if (!container) return;
+
+    const roles = getConfigRoleIds();
+    let html = `<div class="font-bold text-slate-500">Rolle</div><div class="font-bold text-slate-500">Werktag</div><div class="font-bold text-slate-500">WE/FT</div>`;
+    roles.forEach((id) => {
+        const values = appState.atossHours[id] || { weekday: 0, weekendHoliday: 0 };
+        html += `<div>${id}</div>
+            <input type="number" step="0.5" min="0" id="atoss-${id}-weekday" data-action="saveAtossHours" value="${values.weekday}" class="border rounded p-1 text-right">
+            <input type="number" step="0.5" min="0" id="atoss-${id}-weekendHoliday" data-action="saveAtossHours" value="${values.weekendHoliday}" class="border rounded p-1 text-right">`;
+    });
+    container.innerHTML = html;
+}
+
 export function syncAtossHoursInputs() {
-    Object.entries(appState.atossHours).forEach(([role, values]) => {
+    getConfigRoleIds().forEach((role) => {
+        const values = appState.atossHours[role] || { weekday: 0, weekendHoliday: 0 };
         const weekdayInput = document.getElementById(`atoss-${role}-weekday`);
         const weekendInput = document.getElementById(`atoss-${role}-weekendHoliday`);
         if (weekdayInput) weekdayInput.value = String(values.weekday);
@@ -249,20 +268,14 @@ export function syncAtossHoursInputs() {
 }
 
 export function saveAtossHours() {
-    appState.atossHours = normalizeAtossHours({
-        AA: {
-            weekday: document.getElementById("atoss-AA-weekday")?.value,
-            weekendHoliday: document.getElementById("atoss-AA-weekendHoliday")?.value
-        },
-        VISITE: {
-            weekday: document.getElementById("atoss-VISITE-weekday")?.value,
-            weekendHoliday: document.getElementById("atoss-VISITE-weekendHoliday")?.value
-        },
-        OA: {
-            weekday: document.getElementById("atoss-OA-weekday")?.value,
-            weekendHoliday: document.getElementById("atoss-OA-weekendHoliday")?.value
-        }
+    const source = {};
+    getConfigRoleIds().forEach((id) => {
+        source[id] = {
+            weekday: document.getElementById(`atoss-${id}-weekday`)?.value,
+            weekendHoliday: document.getElementById(`atoss-${id}-weekendHoliday`)?.value
+        };
     });
+    appState.atossHours = normalizeAtossHours(source);
     syncAtossHoursInputs();
     save();
 }
@@ -275,7 +288,8 @@ export function buildAppStatePayload() {
         stationPlan: cloneStateValue(appState.stationPlan) || {},
         stationLayout: cloneStateValue(appState.stationLayout) || null,
         holidaySeasonMode: appState.holidaySeasonMode,
-        atossHours: cloneStateValue(appState.atossHours) || cloneStateValue(defaultAtossHours)
+        atossHours: cloneStateValue(appState.atossHours) || cloneStateValue(defaultAtossHours),
+        config: cloneStateValue(appState.config) || cloneStateValue(defaultConfig)
     };
 }
 
@@ -286,6 +300,15 @@ export function applyNormalizedAppState(normalized) {
     appState.stationPlan = cloneStateValue(normalized.stationPlan) || {};
     appState.holidaySeasonMode = Boolean(normalized.holidaySeasonMode);
     appState.atossHours = normalizeAtossHours(normalized.atossHours);
+    if (normalized.config) {
+        const cfgResult = normalizeConfig(normalized.config);
+        appState.config = cfgResult.ok ? cfgResult.config : cloneStateValue(defaultConfig);
+    }
+}
+
+export async function saveConfig(config) {
+    appState.config = config;
+    return saveAsync();
 }
 
 export function normalizeUndoSnapshots(source = []) {
@@ -412,6 +435,10 @@ Promise.all(buildStorageEntries().map(([key]) => idbGet(key))).then(results => {
         appState.holidaySeasonMode = results[5] ? JSON.parse(results[5]) : false;
         appState.atossHours = results[6] ? JSON.parse(results[6]) : appState.atossHours;
         appState.undoSnapshots = results[7] ? JSON.parse(results[7]) : [];
+        if (results[8]) {
+            const cfgResult = normalizeConfig(JSON.parse(results[8]));
+            appState.config = cfgResult.ok ? cfgResult.config : cloneStateValue(defaultConfig);
+        }
 
         if (appState.stationLayout && Array.isArray(appState.stationLayout)) {
             // Assume updateStationLayout is available globally or we mutate state
