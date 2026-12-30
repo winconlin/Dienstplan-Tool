@@ -322,7 +322,7 @@ export function renderSnapshotInfo() {
     if (infoEl) {
         infoEl.textContent = latestSnapshot
             ? `${latestSnapshot.label}, ${formatSnapshotTimestamp(latestSnapshot.createdAt)}. ${appState.undoSnapshots.length} gespeichert.`
-            : "Kein Snapshot verfuegbar.";
+            : "Kein Snapshot verfügbar.";
     }
 
     if (buttonEl) buttonEl.disabled = !latestSnapshot;
@@ -350,7 +350,7 @@ export async function restoreLatestSnapshot(options = {}) {
     const latestSnapshot = appState.undoSnapshots[0];
 
     if (!latestSnapshot) {
-        if (!skipAlert) alert("Kein Snapshot zum Wiederherstellen verfuegbar.");
+        if (!skipAlert) alert("Kein Snapshot zum Wiederherstellen verfügbar.");
         return false;
     }
 
