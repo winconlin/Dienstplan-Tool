@@ -337,18 +337,14 @@ export function renderValidation() {
     const warningCount = issues.filter((issue) => issue.severity === "warning").length;
     const blockerCount = issues.filter((issue) => issue.blocks && issue.blocks.length).length;
 
+    const blocked = blockerCount > 0;
     summaryEl.innerHTML = `
-        <div class="validation-card validation-card-error">
-            <strong>${errorCount}</strong>
-            <span>Fehler</span>
-        </div>
-        <div class="validation-card validation-card-warning">
-            <strong>${warningCount}</strong>
-            <span>Warnungen</span>
-        </div>
-        <div class="validation-card ${blockerCount ? "validation-card-warning" : "validation-card-ok"}">
-            <strong>${blockerCount}</strong>
-            <span>Export-relevante Punkte</span>
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded border p-3 text-sm">
+            <div class="flex items-center gap-6">
+                <span><strong class="text-lg font-black">${errorCount}</strong> Fehler</span>
+                <span><strong class="text-lg font-black">${warningCount}</strong> Warnungen</span>
+            </div>
+            <span class="font-bold ${blocked ? "text-red-700" : "text-green-700"}">${blocked ? "Export blockiert" : "Export möglich"}</span>
         </div>`;
 
     if (!issues.length) {

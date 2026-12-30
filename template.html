@@ -16,11 +16,11 @@
         </h1>
         <nav class="flex gap-4 text-sm font-bold flex-wrap justify-end">
             <button data-action="showSection" data-section="plan" class="hover:text-blue-300 border-b-2 border-transparent transition text-blue-300 border-blue-300">Planung</button>
-            <button data-action="showSection" data-section="stations" class="hover:text-blue-300 transition">Stationen</button>
-            <button data-action="showSection" data-section="stats" class="hover:text-blue-300 transition">Statistik</button>
-            <button data-action="showSection" data-section="validation" class="hover:text-blue-300 transition">Validierung</button>
-            <button data-action="showSection" data-section="wishes" class="hover:text-blue-300 transition">Wünsche</button>
-            <button data-action="showSection" data-section="personal" class="hover:text-blue-300 transition">System</button>
+            <button data-action="showSection" data-section="stations" class="border-b-2 border-transparent hover:text-blue-300 transition">Stationen</button>
+            <button data-action="showSection" data-section="stats" class="border-b-2 border-transparent hover:text-blue-300 transition">Statistik</button>
+            <button data-action="showSection" data-section="validation" class="border-b-2 border-transparent hover:text-blue-300 transition">Validierung</button>
+            <button data-action="showSection" data-section="wishes" class="border-b-2 border-transparent hover:text-blue-300 transition">Wünsche</button>
+            <button data-action="showSection" data-section="personal" class="border-b-2 border-transparent hover:text-blue-300 transition">System</button>
         </nav>
     </header>
 
@@ -69,7 +69,7 @@
                 </div>
                 <h2 id="printHeaderStationTitle" class="hidden print:block text-2xl font-bold mb-4">Stationsbesetzung</h2>
                 <div class="flex flex-col xl:flex-row gap-6">
-                    <div class="flex-1 overflow-x-auto">
+                    <div class="flex-1 overflow-x-auto scroll-thin">
                         <table class="w-full border-collapse text-[11px] print:text-[9px]">
                             <thead id="stationHeader"></thead>
                             <tbody id="stationBody"></tbody>
@@ -105,7 +105,7 @@
                     </div>
                     <button data-action="renderValidation" class="bg-slate-800 text-white px-4 py-2 rounded font-bold shadow hover:bg-slate-700 transition">Neu pruefen</button>
                 </div>
-                <div id="validationSummary" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                <div id="validationSummary"></div>
                 <div id="validationList"></div>
             </div>
         </section>
@@ -133,7 +133,7 @@
                         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="pCanDoShifts" class="w-4 h-4" checked> Darf Dienste machen</label>
                     </div>
                     <button data-action="savePerson" class="w-full bg-blue-600 text-white py-2 rounded font-bold shadow hover:bg-blue-700 transition">Arzt hinzufügen</button>
-                    <div id="staffList" class="mt-4 space-y-1 max-h-40 overflow-y-auto"></div>
+                    <div id="staffList" class="mt-4 space-y-1 max-h-40 overflow-y-auto scroll-thin"></div>
                 </div>
                 <div class="bg-white p-6 rounded shadow border text-center">
                     <h3 class="font-bold border-b mb-4 pb-2 text-slate-800">Konfiguration & Backup</h3>
@@ -171,8 +171,8 @@
                     <button data-action="backupExport" class="w-full bg-slate-100 border p-2 mb-2 rounded font-bold">Alles sichern (Backup)</button>
                     <label class="block bg-slate-100 border p-2 mb-4 rounded font-bold text-center cursor-pointer">Backup einlesen <input type="file" class="hidden" data-action="backupImport"></label>
                     <div class="grid grid-cols-2 gap-2">
-                        <button data-action="exportAllICS" class="bg-green-600 text-white py-2 rounded font-bold">Alle ICS</button>
-                        <button data-action="exportAtossCSV" class="bg-slate-800 text-white py-2 rounded font-bold">Atoss CSV</button>
+                        <button data-action="exportAllICS" class="bg-slate-800 text-white py-2 rounded font-bold hover:bg-slate-700 transition">Alle ICS</button>
+                        <button data-action="exportAtossCSV" class="bg-slate-800 text-white py-2 rounded font-bold hover:bg-slate-700 transition">Atoss CSV</button>
                     </div>
                 </div>
 
@@ -199,7 +199,7 @@
                             </div>
                             <button data-action="saveStationNode" class="w-full bg-blue-600 text-white py-2 rounded font-bold shadow hover:bg-blue-700 transition">Station hinzufügen / ändern</button>
                         </div>
-                        <div class="flex-1 border bg-slate-50 rounded p-2 overflow-y-auto max-h-64" id="stationLayoutList">
+                        <div class="flex-1 border bg-slate-50 rounded p-2 overflow-y-auto max-h-64 scroll-thin" id="stationLayoutList">
                             <!-- JS wird hier die Liste aufbauen -->
                         </div>
                     </div>
@@ -213,7 +213,7 @@
                     <h2 class="text-2xl font-black text-slate-800 tracking-tight">Wünsche & Sperren</h2>
                     <button data-action="clearWishes" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded font-bold hover:bg-slate-50 transition">Wünsche leeren (Monat)</button>
                 </div>
-                <div class="overflow-x-auto" id="wishTableContainer"></div>
+                <div class="overflow-x-auto scroll-thin" id="wishTableContainer"></div>
             </div>
         </section>
     </main>
